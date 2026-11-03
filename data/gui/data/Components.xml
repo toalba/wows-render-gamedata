@@ -97,7 +97,6 @@
 		<event name="evKeyUp"/>
 		<event name="evStateChanged"/>
 	</component>
-
 	<!-- END entity key -->
 
 	<component name="AxisHandedOrientation" sync="false">
@@ -640,6 +639,38 @@
 		<!--<property	name="vanitiesSet"			type="Array"		/>-->
 	</component>
 
+	<component	name="CrewSkillSlots">
+		<property	name="installedItems"			type="Array"	contains="Number"/>
+		<property	name="lockedSlots"				type="Array"	contains="Boolean"/>
+		<property	name="allowedItems"				type="Array"	/> <!-- 2d array with numbers(gpId) -->
+		<property	name="allItems"					type="Array"	/> <!-- 1d array with numbers(gpId) -->
+
+		<event	name="evInstalledItemsChanged"/>
+		<event	name="evLockedSlotsChanged"/>
+		<event	name="evAllowedItemsChanged"/>
+		<event	name="evAllItemsChanged"/>
+	</component>
+
+	<component	name="CrewSlotSkill">
+		<property	name="id"					type="Number"	pk="true"/>
+		<property	name="index"				type="String"/>
+		<property	name="levelCount"			type="Integer"/>
+		<property	name="firstLevel"			type="AttributesStruct"/>
+		<property	name="activatorStep"		type="Number"/>
+		<property	name="buffParams"			type="AttributesStruct"/>
+	</component>
+
+	<component	name="CrewSlotSkillState">
+		<property	name="freeCount"			type="Integer"/> <!-- copies of the talent nobody wears -->
+		<property	name="isOwned"				type="Boolean"	default="false"/>
+		<property	name="eventShopItemId"		type="String"/>
+		<property	name="eventShopItemEntityId"	type="Integer"/>
+
+		<event	name="evFreeCountChanged"/>
+		<event	name="evIsOwnedChanged"/>
+		<event	name="evEventShopItemEntityIdChanged"/>
+	</component>
+
 	<component	name="Skill">
 		<property	name="name"					type="String"/>
 		<property	name="skillType"			type="Integer"		pk="true"/>
@@ -781,6 +812,7 @@
 		<property	name="typeIDS"				type="String"		/>
 		<property	name="isSuppressed"			type="Boolean"		/>
 		<property	name="hidden"				type="Boolean"		 sync="false"/>
+		<property	name="isHealthBarHidden"	type="Boolean"		/>
 
 		<event		name="evSuppressionChanged"	/>
 	</component>
@@ -1454,6 +1486,18 @@
 		<event		name="evChanged"	/>
 	</component>
 
+	<component	name="Shield"	>
+		<property	name="value"				type="Integer"		/>
+		<property	name="delta"				type="Integer"		/> <!-- currentValue - oldValue after change  -->
+		<property	name="max"					type="Integer"		/>
+		<property	name="isActive"				type="Boolean"		/>
+
+		<event		name="evValueChanged"		/>
+		<event		name="evMaxChanged"			/>
+		<event		name="evDeltaChanged"		/>
+		<event		name="evIsActiveChanged"	/>
+	</component>
+
 	<component name="ShortLifeObject">
 		<property name="lastUpdate" type="Number" sync="false"/>
 
@@ -1570,10 +1614,41 @@
 		<event	name="evCurrentValueChanged"/>
 	</component>
 
+	<!-- battle loading screen, lives with the LoadingBattle context (BattleLoadingContext) -->
+	<component name="BattleLoading">
+		<!-- Space / Enter: presses the focused start battle button -->
+		<event name="evStartBattleKeyDown"/>
+	</component>
+
 	<component name="BattleHints">
 		<property 	name="hints" 	type="Array"/>
 		<property 	name="currentImageIdx" 	type="Integer"/>
+		<property 	name="hintCategories" 	type="Array"/>
 		<event		name="refreshData"	/>
+	</component>
+
+	<component name="BattleHintsCategories">
+		<property 	name="ids" 	type="Array"/>
+		<property 	name="priorCategory" 	type="Integer"	default="-1"/>
+		<property 	name="priorHintIndex" 	type="Integer"/>
+	</component>
+
+	<!-- One entity per mechanic block on the battle loading / battle stats description pages.
+		mechanicType is a BATTLE_MECHANIC_TYPE value; textParams are substituted into the
+		description string; infographicItems fill the block's icon row; descriptionItems are the
+		IDS keys of the bulleted list under the description (empty for a plain paragraph). -->
+	<component name="BattleMechanicDescription">
+		<property 	name="mechanicType" 	type="Integer"/>
+		<property 	name="sortIndex" 	type="Integer"/>
+		<property 	name="textParams" 	type="Dictionary"/>
+		<property 	name="infographicItems" 	type="Array"/>
+		<property 	name="descriptionItems" 	type="Array"/>
+	</component>
+
+	<component name="HoldingPointsReward">
+		<property name="rewardPoints"		type="Integer"/>
+		<property name="periodLabel"		type="String"/>
+		<property name="periodMessage"		type="String"/>
 	</component>
 
 	<component name="Drop">
@@ -1883,6 +1958,16 @@
 		<event name="evModeChanged" />
 	</component>
 
+	<component name="OverheatableModifier">
+		<property name="heat"			type="Number" />
+		<property name="isLocked"		type="Boolean" />
+		<property name="minUsefulHeat"	type="Number" />
+		<property name="maxUsefulHeat"	type="Number" />
+
+		<event name="evHeatChanged" />
+		<event name="evIsLockedChanged" />
+	</component>
+
 	<component name="ChargeModifier" sync="false">
 		<property name="duration" type="Integer" />
 
@@ -1936,6 +2021,7 @@
 		<property name="selected" type="Boolean" />
 
 		<property name="shotCount" type="Integer" default="-1" />
+		<property name="currentGunShotCount" type="Integer" default="-1" />
 
 		<event name="evStateChanged" />
 		<event name="evActiveChanged" />
@@ -2994,8 +3080,15 @@
 		<property 	name="isArmorVisible"			type="Boolean"/>
 		<property 	name="isShipOverviewEnabled"	type="Boolean"/>
 		<property 	name="isDockInputLocked"		type="Boolean"/>
-		<property 	name="isDockInputLockedByEH"	type="Boolean"/>
+		<property 	name="isDockInputLockedByPortLoading"	type="Boolean"/>
 		<property 	name="isIOMarkersHidden"		type="Boolean" default="false"/>
+
+		<!-- What the selected battle type's event lobby constrains; inert while no lobby is
+		     selected. portLockedByEvent names the event entry holding the port, so the interface
+		     can say why; empty means the player may change it. -->
+		<property 	name="portLockedByEvent"		type="String"/>
+		<property 	name="isCarouselHiddenByEventLobby"	type="Boolean" default="false"/>
+		<property 	name="eventLobbyExtra"			type="Dictionary"/>
 
 		<event		name="evUpdate"/>
 		<event		name="evBattleChooserChanged"/>
@@ -3008,8 +3101,11 @@
 		<event		name="evTTXCollapsed"/>
 		<event		name="evIsShipOverviewEnabledChanged"	/>
 		<event		name="evIsDockInputLockedChanged"	/>
-		<event		name="evIsDockInputLockedByEHChanged"	/>
+		<event		name="evIsDockInputLockedByPortLoadingChanged"	/>
 		<event		name="evIsIOMarkersHiddenChanged"	/>
+		<event		name="evPortLockedByEventChanged"	/>
+		<event		name="evIsCarouselHiddenByEventLobbyChanged"	/>
+		<event		name="evEventLobbyExtraChanged"	/>
 	</component>
 
 	<component	name="ShipSelection">
@@ -3096,7 +3192,6 @@
 		<event	name="evCurrentSkinChanged"/>
 
 		<property	name="previousShipId"		type="Number"		/>
-		<property	name="maxModuleDepth"		type="Integer" default="0"	/>
 		<property	name="hasShipsToExplore" 	type="Boolean"		/>
 
 		<property	name="hasCustomConsOrder" 		type="Boolean"		/>
@@ -3462,7 +3557,7 @@
 		<property	name="onlyPlatoons"		type="Boolean" sync="false"/>
 		<property	name="isShipSuitable"	type="Boolean" default="true"/>
 		<property	name="isBattleSuitable"	type="Boolean" default="true"/>
-		<property	name="pveModifier"		type="Number"/>
+		<property	name="modifiableConditionNames"	type="Array"/>
 		<event		name="evUpdate"		/>
 
 	</component>
@@ -4279,26 +4374,27 @@
 	</component>
 
 	<component name="BattleInfo">
-		<property name="mapId" 				type="Integer"/>
-		<property name="gameModeId" 		type="Integer"/>
-		<property name="gameMode" 			type="String"/>
-		<property name="gameModeDescription" 	type="String"/>
-		<property name="battleType" 		type="String"/>
-		<property name="battleTypeGameParamsId" 	type="Number"/>
-		<property name="duration" 			type="Integer"/>
-		<property name="maxDivisions" 		type="Integer"/>
-		<property name="scenario" 			type="String"/>
-		<property name="isReplayPlaying" 	type="Boolean"/>
-		<property name="maxDiplomacyTeamSize"	type="Integer"/>
-		<property name="mapPath" type="String"/>
-		<property name="mapName" type="String"/>
-		<property name="bitmapId" type="Integer"/>
-		<property name="helpText" type="String"/>
-		<property name="loadingProgress" type="Integer"/>
-		<property name="strategicActionsTaskIndex"	type="Integer"/>
+		<property name="mapId"							type="Integer"/>
+		<property name="gameModeId"						type="Integer"/>
+		<property name="gameMode"						type="String"/>
+		<property name="gameModeDescription" 			type="String"/>
+		<property name="battleType"						type="String"/>
+		<property name="battleTypeGameParamsId"			type="Number"/>
+		<property name="duration"						type="Integer"/>
+		<property name="maxDivisions"					type="Integer"/>
+		<property name="scenario"						type="String"/>
+		<property name="isReplayPlaying"				type="Boolean"/>
+		<property name="maxDiplomacyTeamSize"			type="Integer"/>
+		<property name="mapPath"						type="String"/>
+		<property name="mapName"						type="String"/>
+		<property name="bitmapId"						type="Integer"/>
+		<property name="helpText"						type="String"/>
+		<property name="loadingProgress"				type="Integer"/>
+		<property name="strategicActionsTaskIndex"		type="Integer"/>
 		<property name="strategicActionsTerritoryID"	type="String"/>
-		<property name="teamWinScore"	type="Integer"/>
-		<property name="battleTypeCategory"	type="Integer"/>
+		<property name="teamWinScore"					type="Integer"/>
+		<property name="battleTypeCategory"				type="Integer"/>
+		<property name="operationIndex"					type="String"/>
 
 
 		<event	name="evBitmapIdChanged"	/>
@@ -4794,8 +4890,7 @@
 		<property name="pveBattleTypes"			type="Array" contains="String"/>
 		<property name="countablesIds"			type="Array"/> <!-- this is actually array of ONE dict with keys {'battleProgress', 'currentProgress', 'maxProgress', 'ids'}, constructed in SSEClientUtils.getConditionInfo-->
 		<property name="conditionCategory"		type="String"/> <!-- ref Sse.SSE_CONDITION_CATEGORY.* -->
-		<property name="pveModifier"			type="Number"/>
-		<property name="pveModifierApplied"		type="Boolean"/>
+		<property name="modifiableConditionNames"	type="Array"/>
 		<event name="evConditionSetChanged"/>
 	</component>
 
@@ -5046,6 +5141,19 @@
 		<property	name="priority"				type="Integer"		 sync="false"/>
 		<property	name="sseChain"				type="String"		 sync="false"/>
 		<property	name="useTimeLabel"			type="Boolean"		/>
+
+		<!-- The lobby this event entry declares: the port to wait in, the port tabs it allows
+		     (empty => every tab), whether the carousel is hidden, and unvalidated pass-through
+		     content from the entry's <extra> block. -->
+		<property	name="lobbyPort"			type="String"		/>
+		<property	name="lobbyTabs"			type="Array"		/>
+		<property	name="lobbyHidesCarousel"	type="Boolean"		/>
+		<property	name="lobbyExtra"			type="Dictionary"	/>
+
+		<property	name="primaryTaskReward"	type="Integer"		/>
+		<property	name="primaryRewardCurrency" type="String"		/>
+		<property	name="secondaryTaskReward"	type="Integer"		/>
+		<property	name="secondaryRewardCurrency" type="String"		/>
 		<event		name="evChanged"/>
 	</component>
 
@@ -5345,21 +5453,18 @@
 
 	<component name="Modernization">
 		<property 	name="modId" 					type="Number"  pk="true"/>
-		<property 	name="slotId"					type="Integer"	/>
 		<property 	name="name"						type="String"	/>
-<!--		<property 	name="slotsNum" 				type="Integer"  />-->
 		<property 	name="numInStorage" 			type="Integer"  />
 		<property 	name="type" 					type="String"   />
 		<property 	name="eventShopId" 				type="Integer"	/>
 		<property 	name="seen" 					type="Boolean"   sync="false"/>
-		<property 	name="isInstalled" 				type="Boolean"  default="false"/>
-		<property 	name="availability"				type="Integer"   sync="false"/>
+		<property 	name="purchaseSource"			type="Integer"   sync="false"/> <!-- TODO Bermuda(g_shponko) rename? -->
 		<property 	name="isRecommended" 			type="Boolean"  default="false"/>
 
 		<event	name="evIsRecommendedChanged" />
 		<event	name="evIsInstalledChanged" />
 		<event	name="evNumInStorageChanged" />
-		<event	name="evAvailabilityChanged" />
+		<event	name="evPurchaseSourceChanged" />
 	</component>
 
 	<component name="RecommendedModernization">
@@ -5371,14 +5476,14 @@
 
 	<component name="Module">
 		<!-- Constant properties -->
-		<property	name="id"								type="Number"		/>
+		<property	name="id"								type="Number"	pk="true"	/>
 		<property	name="name"								type="String"		/>
-		<property	name="type"								type="String"	pk="true"	/>
-		<property	name="nameText"							type="String"/>
+		<property	name="type"								type="String"		/>
+		<property	name="nameText"							type="String"		/>
 		<property	name="subTypeIDS"						type="String"	default="''"/>
-		<property	name="depth"							type="Number"	pk="true"	/>
+		<property	name="depth"							type="Number"		/>
+		<property	name="branchId"							type="Number"		/>
 		<property	name="nextShipId"						type="Number"		/>
-
 		<property	name="costFreeXP"						type="Integer"		/>
 		<property	name="expDeficit"						type="Integer"		/>
 		<property	name="creditsDeficit"					type="Integer"		/>
@@ -5387,18 +5492,40 @@
 		<property	name="dependentModules"					type="Array"		/>
 		<property	name="isExplored"						type="Boolean"		/>
 		<property	name="isPurchased"						type="Boolean"		/>
+		<property	name="isInstalled"						type="Boolean"		/>
+		<property	name="isStock"							type="Boolean"		/>
 		<property	name="canBuy"							type="Boolean"		/>
 
 		<event	name="evDeficitChanged"/>
 		<event	name="evUpdated" />
 	</component>
 
-	<component name="InstalledModule">
-		<property 	name="type"	 type="String" pk="true"/>
+	<!-- TODO Bermuda(g_shponko) remove after event -->
+	<component name="ModuleExtendedInfo">
+		<property	name="subtype"							type="String"			/>
+		<property	name="extraArmaments"					type="Array"			/>
+		<property	name="extraConsumables"					type="Array"			/>
+		<property	name="shieldBuffRangeMin"				type="Number"			/>
+		<property	name="shieldBuffRangeMax"				type="Number"			/>
+		<property	name="shieldBuffAttributes"				type="AttributesStruct"	/>
+		<property	name="shieldDisabledAttributes"			type="AttributesStruct"	/>
+
+		<event	name="evUpdated" />
 	</component>
 
-	<component name="StockModule">
-		<property 	name="type"	 type="String" pk="true"/>
+	<component name="ModuleLayout">
+		<property	name="shipId"							type="Number"	pk="true"/>
+		<property	name="availiableTypes"					type="Array"	/>
+		<property	name="installedModules"					type="Array"	/>
+		<property	name="moduleTree"						type="Array"	/>
+		<property	name="bestExploredByType"				type="Array"	/>
+		<property	name="heightProviderType"				type="String"	/>
+
+		<event	name="evAvailiableTypesChanged" />
+		<event	name="evInstalledModulesChanged" />
+		<event	name="evModuleTreeChanged" />
+		<event	name="evBestExploredByTypeChanged" />
+		<event	name="evHeightProviderTypeChanged" />
 	</component>
 
 	<component name="EquipmentSlot">
@@ -5410,11 +5537,28 @@
 		<property name="commandId"			type="Integer"	/>
 		<property name="isSpecial"			type="Boolean"	/>
 
-
+		<event	name="evShipChanged" />
 		<event	name="evCommandIdChanged" />
 		<event	name="evInstalledEntityIdChanged" />
 		<event	name="evBestItemTypeInSlotChanged" />
 		<event	name="evIsSpecialChanged" />
+	</component>
+
+	<component name="ModernizationSlot">
+		<property name="slotId"					type="Integer" 	pk="true"/>
+		<property name="allowedItemsIds"		type="Array"	contains="Integer"/>
+		<property name="metashopItemsIds"		type="Array"	contains="Integer"/>
+
+		<property name="fullItemsIds"			type="Array"	contains="Integer"/> <!-- TODO (g_shponko) used for event purposes in 15.10, please remove after -->
+		<property name="eventPurchasableIds"	type="Array"	contains="Integer"/> <!-- TODO (g_shponko) used for event purposes in 15.10, please remove after -->
+		<property name="slotType"				type="String"	/> <!-- TODO (g_shponko) used for event purposes in 15.10, please remove after -->
+
+		<event	name="evSlotIdChanged"				/>
+		<event	name="evAllowedItemsIdsChanged"		/>
+		<event	name="evMetashopItemsIdsChanged"	/>
+		<event	name="evFullItemsIdsChanged"		/>
+		<event	name="evEventPurchasableIdsChanged"	/>
+		<event	name="evSlotTypeChanged"			/>
 	</component>
 
 	<component name="SellShipData">
@@ -5431,6 +5575,7 @@
 		<property name="isShown" type="Boolean"  sync="false"/>
 
 		<event name="evUpdate"/>
+		<event name="evHide"/>
 	</component>
 
 	<component name="PointOfInterest">
@@ -5923,6 +6068,28 @@
 		<property name="message"			type="String"/>
 	</component>
 
+	<component name="UpgradeCapturePoints">
+		<property name="rewardPoints"		type="Integer"/>
+		<property name="penaltyPoints"		type="Integer"/>
+	</component>
+
+	<!-- Battle-statistics shell navigation: one entity per battle session (loading through
+	     battle end), so the selected page survives the loading->battle entry-point switch.
+	     detailsCategory is a BATTLE_HINT_CATEGORY value, not a position in the published
+	     category list: refreshHints rebuilds that list from live facts mid-battle.
+	     detailsHintIndex is the position inside the selected category: on the first open of
+	     the battle the published prior hint (see BattleHintsCategories) or else a random one
+	     (unbound has no random(), so the pick is python-side), 0 after any category
+	     navigation. -->
+	<component name="BattleStatisticsNavigation">
+		<property name="selectedPage"		type="Integer"/>
+		<property name="detailsCategory"	type="Integer"/>
+		<property name="detailsHintIndex"	type="Integer"/>
+		<event name="evSelectedPageChanged"/>
+		<event name="evDetailsCategoryChanged"/>
+		<event name="evDetailsHintIndexChanged"/>
+	</component>
+
 	<component name="LicenseData">
 		<property name="licenseText"	type="String"	lazy="true"/>
 
@@ -5985,6 +6152,7 @@
 		<property	name="sseTag"					type="String"/>
 		<property	name="bonusesHash"				type="String" sync="false"/>
 
+		<property name="paidTrackHasLootbox" type="Boolean" default="false"/>
 		<property	name="isFirstLoginOfNewSeason"			type="Boolean" sync="false"/>
 		<property	name="isOnboardingNeeded"				type="Boolean"/>
 		<property	name="isEndSeasonOfferAvailable"		type="Boolean"/>
@@ -6350,6 +6518,7 @@
 		<property	name="isTextSettingsBlocked"			type="Boolean" default="false"/>
 		<property	name="isVoiceChatCommunicationBlocked"	type="Boolean" default="false"/>
 		<property	name="isPaymentBlocked"					type="Boolean" default="false"/>
+		<property name="isLootboxPurchaseDenied"		type="Boolean" default="false"/>
 
 		<event		name="evBlockDockAndClanChatChanged"/>
 		<event		name="evBlockBattleChatChanged"/>
@@ -7053,6 +7222,7 @@
 		<property name="dateBlockerStartsAt"	type="Number"	default="0"/>
 		<property name="dateBlockerEndsAt"		type="Number"	default="0"/>
 		<property name="isBlockedByTime"		type="Boolean"	default="false"/>
+		<property name="showTimer"				type="Boolean"	default="true"/>
 
 		<property name="isVisible"				type="Boolean"/>
 		<property name="isNewMarkerAvailable"	type="Boolean"/>
@@ -7115,28 +7285,27 @@
 		<property name="startTime"				type="Integer"/>
 		<property name="finishTime"				type="Integer"/>
 		<property name="currencies"				type="Array"/>
-		<property name="selectedEventShopShip"	type="Number"/>
 
 		<event name="evChanged"/>
 	</component>
 
 	<component name="EventShopItem">
-		<property name="id"				type="String"	pk="true"/>
-		<property name="eventShopId"	type="String"/>
-		<property name="type"			type="String"/>
-		<property name="group"			type="String"/>
-		<property name="sortOrder"		type="Integer"/>
-		<property name="rewardsStackId"	type="Integer"/>
-		<property name="itemPriceId" 	type="Integer"/>  <!-- ItemPrice entity id -->
-		<property name="isPurchased"	type="Boolean"	default="false"/>
+		<property name="id"					type="String"	pk="true"/>
+		<property name="eventShopId"		type="String"/>
+		<property name="type"				type="String"/>
+		<property name="group"				type="String"/>
+		<property name="sortOrder"			type="Integer"/>
+		<property name="rewardsStackId"		type="Integer"/>
+		<property name="itemPriceIds" 		type="Array"/>  <!-- ItemPrice entity ids -->
+		<property name="isPurchased"		type="Boolean"	default="false"/>
+		<property name="isPurchasePending"	type="Boolean"	default="false"/>
 
 		<event name="evChanged"/>
 	</component>
 
-	<component name="EventShopShipItem">
-		<property name="shipId"					type="Number"	pk="true"/>
-		<property name="eventShopItemEntityId"	type="EntityId"/>
-		<property name="sortOrder"		type="Integer"/>
+	<component name="EventShopItemLink">
+		<property name="linkedEntityId" 		type="Number" pk="true"/>
+		<property name="eventShopItemEntityId"	type="Integer"/>
 
 		<event name="evChanged"/>
 	</component>
@@ -7273,6 +7442,35 @@
 
 		<event name="evIsVisibleChanged"	/>
 		<event name="evChanged"				/>
+	</component>
+
+	<component name="SseBalanceFactor">
+		<property	name="conditionName"		type="String"	pk="true"/>
+		<property	name="battleTypeName"		type="String"	pk="true"/>
+		<property	name="battleSubTypeID"		type="Number"	pk="true"/>
+		<property	name="value"				type="Number"/>
+
+		<event name="evChanged"/>
+	</component>
+
+	<component name="RunProgression">
+		<property	name="namespace"						type="String"	pk="true"/>
+		<property	name="ownerIdx"							type="String"	pk="true"/>
+		<property	name="scope"							type="String"	pk="true"/>
+		<property	name="curPoints"						type="Integer"/>
+		<property	name="maxPoints"						type="Integer"/>
+		<property	name="curRPL"							type="Integer"/>
+		<property	name="maxRPL"							type="Integer"/>
+	</component>
+
+	<component name="NarrativeCampaignPostBattle">
+		<property	name="battleResultsEntityID"			type="EntityId"	pk="true"/>
+		<property	name="narrativeCampaignID"				type="String"	pk="true"/>
+		<property	name="amountToNext"						type="Integer"	default="0"/>
+		<property	name="unlockedRewardsStackEntityID"		type="EntityId"/>
+		<property	name="nextRewardsStackEntityID"			type="EntityId"/>
+
+		<event		name="evChanged"/>
 	</component>
 
 </components>

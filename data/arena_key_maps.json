@@ -10,6 +10,7 @@
       "isAlive", 
       "shipParamsId", 
       "shipConfigDump", 
+      "crewConfigDump", 
       "maxHealth", 
       "isBot", 
       "isHidden", 
@@ -30,6 +31,15 @@
       "clanColor", 
       "keyTargetMarkers", 
       "shipFrags"
+    ], 
+    "ObserverSharedInfo": [
+      "id", 
+      "accountDBID", 
+      "name", 
+      "teamId", 
+      "realm", 
+      "dogTag", 
+      "isAlive"
     ], 
     "PlayerSharedInfo": [
       "id", 
@@ -39,10 +49,10 @@
       "realm", 
       "dogTag", 
       "isAlive", 
-      "prebattleId", 
+      "isBot", 
       "isPreBattleOwner", 
       "preBattleSign", 
-      "preBattleIdOnStart", 
+      "accountDBID", 
       "isConnected", 
       "isClientLoaded", 
       "isLeaver", 
@@ -51,6 +61,7 @@
       "playerMode", 
       "shipParamsId", 
       "shipConfigDump", 
+      "crewConfigDump", 
       "maxHealth", 
       "isBot", 
       "isHidden", 
@@ -72,15 +83,11 @@
       "keyTargetMarkers", 
       "shipFrags"
     ], 
-    "ServerSharedInfo": [
+    "ServerBuildingSharedInfo": [
       "id", 
-      "accountDBID", 
-      "name", 
+      "uniqueId", 
       "teamId", 
-      "dogTag", 
-      "shipConfigDump", 
-      "crewModifiersCompactParams", 
-      "evaluationsSpent"
+      "paramsId"
     ]
   }, 
   "bot_keys": [
@@ -93,6 +100,7 @@
     "isAlive", 
     "shipParamsId", 
     "shipConfigDump", 
+    "crewConfigDump", 
     "maxHealth", 
     "isBot", 
     "isHidden", 
@@ -116,10 +124,10 @@
   ], 
   "data_groups": {
     "AVATAR_DATA": [
-      "prebattleId", 
+      "isBot", 
       "isPreBattleOwner", 
       "preBattleSign", 
-      "preBattleIdOnStart", 
+      "accountDBID", 
       "isConnected", 
       "isClientLoaded", 
       "isLeaver", 
@@ -159,6 +167,7 @@
       "teamId", 
       "dogTag", 
       "shipConfigDump", 
+      "crewConfigDump", 
       "crewModifiersCompactParams", 
       "evaluationsSpent"
     ], 
@@ -171,9 +180,9 @@
       "evaluationsSpent"
     ], 
     "SERVICE_INFO_DATA": [
-      "clusterMode", 
-      "serviceType", 
-      "className", 
+      "teamId", 
+      "antiAbuseEnabled", 
+      "uniqueId", 
       "mBox", 
       "realm", 
       "digest", 
@@ -185,6 +194,7 @@
     "VEHICLE_DATA": [
       "shipParamsId", 
       "shipConfigDump", 
+      "crewConfigDump", 
       "maxHealth", 
       "isBot", 
       "isHidden", 
@@ -215,10 +225,10 @@
     "realm", 
     "dogTag", 
     "isAlive", 
-    "prebattleId", 
+    "isBot", 
     "isPreBattleOwner", 
     "preBattleSign", 
-    "preBattleIdOnStart", 
+    "accountDBID", 
     "isConnected", 
     "isClientLoaded", 
     "isLeaver", 
@@ -227,6 +237,7 @@
     "playerMode", 
     "shipParamsId", 
     "shipConfigDump", 
+    "crewConfigDump", 
     "maxHealth", 
     "isBot", 
     "isHidden", 

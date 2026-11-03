@@ -151,15 +151,19 @@
     "space_size": 1600,
     "scaling": 0.475
   },
-  "e02_Halloween_2017": {
-    "space_size": 1400,
-    "scaling": 0.5428571
+  "e15_Bermuda_Triangle": {
+    "space_size": 1600,
+    "scaling": 0.475
   },
-  "e04_Halloween_2018": {
-    "space_size": 1200,
-    "scaling": 0.6333333
+  "e15_Bermuda_Triangle_2": {
+    "space_size": 1600,
+    "scaling": 0.475
   },
-  "e09_Halloween_2019": {
+  "e15_Bermuda_Triangle_3": {
+    "space_size": 1600,
+    "scaling": 0.475
+  },
+  "e15_Bermuda_Triangle_4": {
     "space_size": 1600,
     "scaling": 0.475
   }

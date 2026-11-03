@@ -6,6 +6,13 @@
     "nation": "Russia",
     "species": "Submarine"
   },
+  "3247355152": {
+    "index": "PXSC999",
+    "level": 11,
+    "name": "PXSC999_Siegfried_1510",
+    "nation": "Events",
+    "species": "Cruiser"
+  },
   "3247355344": {
     "index": "PRSC999",
     "level": 10,
@@ -299,6 +306,13 @@
     "name": "PRSD919_Azur_Tashkent",
     "nation": "Russia",
     "species": "Destroyer"
+  },
+  "3331241168": {
+    "index": "PZSC919",
+    "level": 9,
+    "name": "PZSC919_Chao_Heng",
+    "nation": "Pan_Asia",
+    "species": "Cruiser"
   },
   "3331241680": {
     "index": "PJSC919",
@@ -1441,6 +1455,13 @@
     "nation": "Europe",
     "species": "Destroyer"
   },
+  "3540923824": {
+    "index": "PSSD719",
+    "level": 9,
+    "name": "PSSD719_Halcon",
+    "nation": "Spain",
+    "species": "Destroyer"
+  },
   "3540924112": {
     "index": "PJSD719",
     "level": 9,
@@ -1979,6 +2000,13 @@
     "name": "PASC710_Salem",
     "nation": "USA",
     "species": "Cruiser"
+  },
+  "3550426320": {
+    "index": "PZSB710",
+    "level": 10,
+    "name": "PZSB710_Jiuhua",
+    "nation": "Pan_Asia",
+    "species": "Battleship"
   },
   "3550426448": {
     "index": "PVSB710",
@@ -5137,6 +5165,13 @@
     "nation": "Japan",
     "species": "AirCarrier"
   },
+  "4178556720": {
+    "index": "PGSA111",
+    "level": 11,
+    "name": "PGSA111_Oswald_Boelcke",
+    "nation": "Germany",
+    "species": "AirCarrier"
+  },
   "4178556880": {
     "index": "PBSA111",
     "level": 11,
@@ -6999,6 +7034,13 @@
     "nation": "Events",
     "species": "Auxiliary"
   },
+  "4256052496": {
+    "index": "PXSD037",
+    "level": 10,
+    "name": "PXSD037_Scnellboot_S38",
+    "nation": "Events",
+    "species": "Destroyer"
+  },
   "4256053232": {
     "index": "PASD037",
     "level": 7,
@@ -7125,6 +7167,13 @@
     "nation": "Events",
     "species": "Auxiliary"
   },
+  "4267586832": {
+    "index": "PXSD026",
+    "level": 10,
+    "name": "PXSD026_Monaghan",
+    "nation": "Events",
+    "species": "Destroyer"
+  },
   "4267587280": {
     "index": "PJSD026",
     "level": 5,
@@ -7209,12 +7258,26 @@
     "nation": "Events",
     "species": "Destroyer"
   },
+  "4270798096": {
+    "index": "PXSB023",
+    "level": 10,
+    "name": "PXSB023_Jean_Bart",
+    "nation": "Events",
+    "species": "Battleship"
+  },
   "4271781136": {
     "index": "PXSD022",
     "level": 10,
     "name": "PXSD022_Shimakaze_H2019",
     "nation": "Events",
     "species": "Destroyer"
+  },
+  "4271813904": {
+    "index": "PXSC022",
+    "level": 10,
+    "name": "PXSC022_Kronshtadt",
+    "nation": "Events",
+    "species": "Cruiser"
   },
   "4272829712": {
     "index": "PXSD021",
@@ -7236,6 +7299,13 @@
     "name": "PJSC021_Kurama",
     "nation": "Japan",
     "species": "Cruiser"
+  },
+  "4272895248": {
+    "index": "PXSB021",
+    "level": 10,
+    "name": "PXSB021_Musashi",
+    "nation": "Events",
+    "species": "Battleship"
   },
   "4272895696": {
     "index": "PJSB021",
@@ -7264,6 +7334,13 @@
     "name": "PASC020_Des_Moines_1948",
     "nation": "USA",
     "species": "Cruiser"
+  },
+  "4273943824": {
+    "index": "PXSB020",
+    "level": 11,
+    "name": "PXSB020_Incomparable",
+    "nation": "Events",
+    "species": "Battleship"
   },
   "4273977328": {
     "index": "PASA020",
@@ -7349,6 +7426,13 @@
     "nation": "Pan_America",
     "species": "Battleship"
   },
+  "4274992912": {
+    "index": "PHSB019",
+    "level": 9,
+    "name": "PHSB019_Eenhoorn",
+    "nation": "Netherlands",
+    "species": "Battleship"
+  },
   "4275975440": {
     "index": "PXSD018",
     "level": 9,
@@ -7424,6 +7508,13 @@
     "level": 10,
     "name": "PJSB018_Yamato_1944",
     "nation": "Japan",
+    "species": "Battleship"
+  },
+  "4276041488": {
+    "index": "PHSB018",
+    "level": 8,
+    "name": "PHSB018_Prins_Maurits",
+    "nation": "Netherlands",
     "species": "Battleship"
   },
   "4276041712": {
@@ -7508,6 +7599,13 @@
     "level": 7,
     "name": "PWSB017_Chios",
     "nation": "Europe",
+    "species": "Battleship"
+  },
+  "4277090064": {
+    "index": "PHSB017",
+    "level": 7,
+    "name": "PHSB017_Graaf_van_Egmont",
+    "nation": "Netherlands",
     "species": "Battleship"
   },
   "4277090288": {
@@ -7599,6 +7697,13 @@
     "level": 6,
     "name": "PWSB016_Laudon",
     "nation": "Europe",
+    "species": "Battleship"
+  },
+  "4278138640": {
+    "index": "PHSB016",
+    "level": 6,
+    "name": "PHSB016_Grote_Geus",
+    "nation": "Netherlands",
     "species": "Battleship"
   },
   "4279121168": {
@@ -8007,6 +8112,13 @@
     "nation": "Japan",
     "species": "Battleship"
   },
+  "4284430096": {
+    "index": "PHSB010",
+    "level": 10,
+    "name": "PHSB010_Neptunus",
+    "nation": "Netherlands",
+    "species": "Battleship"
+  },
   "4284462352": {
     "index": "PXSA010",
     "level": 10,
@@ -8280,11 +8392,11 @@
     "nation": "Events",
     "species": "AirCarrier"
   },
-  "4290000880": {
-    "index": "PASX004",
+  "4290000144": {
+    "index": "PXSX004",
     "level": 5,
-    "name": "PASX004_Liberty_modern",
-    "nation": "USA",
+    "name": "PXSX004_Liberty_modern",
+    "nation": "Events",
     "species": "Auxiliary"
   },
   "4290655504": {
