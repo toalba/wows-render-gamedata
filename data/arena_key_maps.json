@@ -180,9 +180,9 @@
       "evaluationsSpent"
     ], 
     "SERVICE_INFO_DATA": [
-      "teamId", 
-      "antiAbuseEnabled", 
-      "uniqueId", 
+      "clusterMode", 
+      "serviceType", 
+      "className", 
       "mBox", 
       "realm", 
       "digest", 
