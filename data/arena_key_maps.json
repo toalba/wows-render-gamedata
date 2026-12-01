@@ -3,7 +3,7 @@
     "BotSharedInfo": [
       "id", 
       "accountDBID", 
-      "name", 
+      "isHidden", 
       "teamId", 
       "realm", 
       "dogTag", 
@@ -32,33 +32,25 @@
       "keyTargetMarkers", 
       "shipFrags"
     ], 
-    "ObserverSharedInfo": [
+    "ClientBuildingSharedInfo": [
       "id", 
-      "accountDBID", 
-      "name", 
+      "uniqueId", 
       "teamId", 
-      "realm", 
-      "dogTag", 
-      "isAlive"
+      "paramsId", 
+      "isSuppressed", 
+      "isAlive", 
+      "isHidden", 
+      "isHidden"
     ], 
+    "ObserverSharedInfo": [], 
     "PlayerSharedInfo": [
       "id", 
       "accountDBID", 
-      "name", 
+      "isHidden", 
       "teamId", 
       "realm", 
       "dogTag", 
       "isAlive", 
-      "prebattleId", 
-      "isPreBattleOwner", 
-      "preBattleSign", 
-      "preBattleIdOnStart", 
-      "isConnected", 
-      "isClientLoaded", 
-      "isLeaver", 
-      "invitationsEnabled", 
-      "avatarId", 
-      "playerMode", 
       "shipParamsId", 
       "shipConfigDump", 
       "crewConfigDump", 
@@ -88,12 +80,31 @@
       "uniqueId", 
       "teamId", 
       "paramsId"
+    ], 
+    "ServerObserverSharedInfo": [
+      "id", 
+      "accountDBID", 
+      "isHidden", 
+      "teamId", 
+      "dogTag", 
+      "evaluationsSpent"
+    ], 
+    "ServerSharedInfo": [
+      "id", 
+      "accountDBID", 
+      "isHidden", 
+      "teamId", 
+      "dogTag", 
+      "shipConfigDump", 
+      "crewConfigDump", 
+      "crewModifiersCompactParams", 
+      "evaluationsSpent"
     ]
   }, 
   "bot_keys": [
     "id", 
     "accountDBID", 
-    "name", 
+    "isHidden", 
     "teamId", 
     "realm", 
     "dogTag", 
@@ -123,18 +134,6 @@
     "shipFrags"
   ], 
   "data_groups": {
-    "AVATAR_DATA": [
-      "prebattleId", 
-      "isPreBattleOwner", 
-      "preBattleSign", 
-      "preBattleIdOnStart", 
-      "isConnected", 
-      "isClientLoaded", 
-      "isLeaver", 
-      "invitationsEnabled", 
-      "avatarId", 
-      "playerMode"
-    ], 
     "CLIENT_BUILDING_DATA": [
       "id", 
       "uniqueId", 
@@ -142,13 +141,13 @@
       "paramsId", 
       "isSuppressed", 
       "isAlive", 
-      "name", 
+      "isHidden", 
       "isHidden"
     ], 
     "COMMON_DATA": [
       "id", 
       "accountDBID", 
-      "name", 
+      "isHidden", 
       "teamId", 
       "realm", 
       "dogTag", 
@@ -163,7 +162,7 @@
     "SERVER_DATA": [
       "id", 
       "accountDBID", 
-      "name", 
+      "isHidden", 
       "teamId", 
       "dogTag", 
       "shipConfigDump", 
@@ -174,7 +173,7 @@
     "SERVER_OBSERVER_DATA": [
       "id", 
       "accountDBID", 
-      "name", 
+      "isHidden", 
       "teamId", 
       "dogTag", 
       "evaluationsSpent"
@@ -220,21 +219,11 @@
   "player_keys": [
     "id", 
     "accountDBID", 
-    "name", 
+    "isHidden", 
     "teamId", 
     "realm", 
     "dogTag", 
     "isAlive", 
-    "prebattleId", 
-    "isPreBattleOwner", 
-    "preBattleSign", 
-    "preBattleIdOnStart", 
-    "isConnected", 
-    "isClientLoaded", 
-    "isLeaver", 
-    "invitationsEnabled", 
-    "avatarId", 
-    "playerMode", 
     "shipParamsId", 
     "shipConfigDump", 
     "crewConfigDump", 

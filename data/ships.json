@@ -181,6 +181,13 @@
     "nation": "Russia",
     "species": "Cruiser"
   },
+  "3298768880": {
+    "index": "PASB950",
+    "level": 10,
+    "name": "PASB950_Forged_New_Jersey",
+    "nation": "USA",
+    "species": "Battleship"
+  },
   "3309254640": {
     "index": "PASB940",
     "level": 10,
@@ -221,6 +228,13 @@
     "level": 8,
     "name": "PGSB928_Hunt_Bismarck_1941",
     "nation": "Germany",
+    "species": "Battleship"
+  },
+  "3321837392": {
+    "index": "PFSB928",
+    "level": 8,
+    "name": "PFSB928_NY_Gascogne",
+    "nation": "France",
     "species": "Battleship"
   },
   "3330159920": {
@@ -370,6 +384,13 @@
     "nation": "France",
     "species": "Battleship"
   },
+  "3332323280": {
+    "index": "PBSB918",
+    "level": 8,
+    "name": "PBSB918_NY_Vanguard",
+    "nation": "United_Kingdom",
+    "species": "Battleship"
+  },
   "3332323312": {
     "index": "PASB918",
     "level": 8,
@@ -468,6 +489,13 @@
     "nation": "Germany",
     "species": "Destroyer"
   },
+  "3340646384": {
+    "index": "PASD910",
+    "level": 10,
+    "name": "PASD910_Gold_Somers",
+    "nation": "USA",
+    "species": "Destroyer"
+  },
   "3340678352": {
     "index": "PZSC910",
     "level": 10,
@@ -502,6 +530,20 @@
     "name": "PASC910_Black_Puerto_Rico",
     "nation": "USA",
     "species": "Cruiser"
+  },
+  "3340711376": {
+    "index": "PRSB910",
+    "level": 10,
+    "name": "PRSB910_Gold_Rodina",
+    "nation": "Russia",
+    "species": "Battleship"
+  },
+  "3340711632": {
+    "index": "PJSB910",
+    "level": 10,
+    "name": "PJSB910_Gold_Togasa",
+    "nation": "Japan",
+    "species": "Battleship"
   },
   "3340711728": {
     "index": "PGSB910",
@@ -662,6 +704,13 @@
     "level": 8,
     "name": "PFSB908_Azur_Richelieu",
     "nation": "France",
+    "species": "Battleship"
+  },
+  "3342809040": {
+    "index": "PBSB908",
+    "level": 8,
+    "name": "PBSB908_NL_Prince_of_Wales",
+    "nation": "United_Kingdom",
     "species": "Battleship"
   },
   "3342809072": {
@@ -1175,6 +1224,13 @@
     "nation": "Russia",
     "species": "Battleship"
   },
+  "3521034224": {
+    "index": "PASC738",
+    "level": 8,
+    "name": "PASC738_Houston",
+    "nation": "USA",
+    "species": "Cruiser"
+  },
   "3522049840": {
     "index": "PGSD737",
     "level": 7,
@@ -1236,6 +1292,13 @@
     "level": 9,
     "name": "PZSD729_Red_Hare",
     "nation": "Pan_Asia",
+    "species": "Destroyer"
+  },
+  "3530437936": {
+    "index": "PWSD729",
+    "level": 9,
+    "name": "PWSD729_Viking",
+    "nation": "Europe",
     "species": "Destroyer"
   },
   "3530470608": {
@@ -1693,6 +1756,13 @@
     "nation": "Europe",
     "species": "Battleship"
   },
+  "3542037840": {
+    "index": "PVSB718",
+    "level": 8,
+    "name": "PVSB718_Marechal_Deodoro",
+    "nation": "Pan_America",
+    "species": "Battleship"
+  },
   "3542038256": {
     "index": "PISB718",
     "level": 8,
@@ -2020,6 +2090,13 @@
     "level": 10,
     "name": "PUSB710_Irresistible",
     "nation": "Commonwealth",
+    "species": "Battleship"
+  },
+  "3550426544": {
+    "index": "PSSB710",
+    "level": 10,
+    "name": "PSSB710_Glorioso",
+    "nation": "Spain",
     "species": "Battleship"
   },
   "3550426576": {

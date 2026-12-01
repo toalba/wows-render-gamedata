@@ -3081,6 +3081,7 @@
 		<property 	name="isShipOverviewEnabled"	type="Boolean"/>
 		<property 	name="isDockInputLocked"		type="Boolean"/>
 		<property 	name="isDockInputLockedByPortLoading"	type="Boolean"/>
+		<property 	name="isCinematicViewEnabled"	type="Boolean"/>
 		<property 	name="isIOMarkersHidden"		type="Boolean" default="false"/>
 
 		<!-- What the selected battle type's event lobby constrains; inert while no lobby is
@@ -3106,6 +3107,7 @@
 		<event		name="evPortLockedByEventChanged"	/>
 		<event		name="evIsCarouselHiddenByEventLobbyChanged"	/>
 		<event		name="evEventLobbyExtraChanged"	/>
+		<event		name="evIsCinematicViewEnabledChanged"	/>
 	</component>
 
 	<component	name="ShipSelection">
@@ -7050,6 +7052,7 @@
 		<property	name="isReceived"	type="Boolean"/>
 		<property	name="startTime"	type="Integer"/>
 		<property	name="finishTime"	type="Integer"/>
+		<property	name="rewardGPid"	type="Number"/>
 
 		<event name="evChanged"/>
 	</component>
